@@ -20,7 +20,7 @@ def seed_database(conn, verbose=False):
     agents = pd.read_csv(DATA_DIR / "sales_teams.csv")       # 테이블 이름은 sales_agents
     deals = pd.read_csv(DATA_DIR / "sales_pipeline.csv")
 
-    # 2) 전처리 : 원본 데이터의 표기 오류 고치기 (문제 기록 D-01, D-04, D-08)
+    # 2) 전처리 : 원본 데이터의 표기 오류 고치기
     gtx_count = int((deals["product"] == "GTXPro").sum())
     deals["product"] = deals["product"].replace("GTXPro", "GTX Pro")
     accounts["sector"] = accounts["sector"].replace("technolgy", "technology")

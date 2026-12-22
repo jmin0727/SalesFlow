@@ -1,7 +1,7 @@
 # eval_anomaly.py
 # ------------------------------------------------------------
 # 이상 탐지 모델에 '특성(입력값)'을 더 넣으면 정말 좋아지는지 확인해 보는 실험입니다.
-# (선택 사항: 프로젝트 실행에는 필요 없고, 발표 자료/문제 기록 D-14 의 근거로 쓰는 파일입니다)
+# (선택 사항: 프로젝트 실행에는 필요 없고, 발표 근거로 쓰는 파일입니다)
 #
 # 실험 방법
 #   1) Won 계약의 70%로 모델을 학습하고, 나머지 30%로 시험합니다.
@@ -11,11 +11,15 @@
 #        - 둘 다 약간 이상 : 정가의 60% 또는 145% + 기간 120~200일
 #   3) 특성 조합마다 '이상값을 몇 %나 잡았는지'와 '정상 계약을 잘못 이상이라고 한 비율'을 비교합니다.
 #
-# 실행:  python eval_anomaly.py        (load_data.py 를 먼저 실행해야 합니다)
+# 실행:  python analysis/eval_anomaly.py   (프로젝트 폴더에서, load_data.py 를 먼저 실행해야 합니다)
 # ------------------------------------------------------------
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import IsolationForest
+
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))   # 프로젝트 폴더의 db.py 사용
 
 from db import get_conn
 

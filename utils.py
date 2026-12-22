@@ -35,7 +35,6 @@ def kafka_is_up(timeout=2):
     Kafka 서버(localhost:9092)에 접속이 되는지 확인합니다.
     kafka-python은 서버가 꺼져 있으면 30초쯤 기다렸다가 오류를 내기 때문에,
     그 전에 이 함수로 빠르게(2초) 확인해서 사용자에게 바로 알려주기 위한 용도입니다.
-    (문제 기록 D-10)
     """
     host, port = KAFKA_SERVER.split(":")
     try:

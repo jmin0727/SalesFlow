@@ -8,6 +8,10 @@
 #
 # Zookeeper 없이 동작하는 KRaft 방식의 Kafka 한 대(브로커 1개)입니다.
 # 내 컴퓨터의 프로그램(app.py, consumer.py ...)은 localhost:9092 로 접속합니다. (config.py 의 KAFKA_SERVER)
+# 프로젝트 이름 고정: 없으면 '폴더 이름'이 프로젝트 이름이 되어, 폴더를 옮기거나 이름을 바꾸면
+# 예전 컨테이너(salesflow-kafka)와 이름이 겹쳐 실행되지 않음
+name: salesflow
+
 services:
   kafka:
     image: apache/kafka:3.9.0
@@ -17,7 +21,9 @@ services:
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://localhost:9093
+      # CONTROLLER 는 컨테이너 안에서만 쓰므로 localhost 로 둠
+      # (0.0.0.0 이면 Kafka 3.9 가 '알려 줄 주소로 0.0.0.0 은 안 된다'며 시작을 거부함)
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092      # 클라이언트에게 알려 주는 접속 주소
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT

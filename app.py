@@ -120,7 +120,7 @@ def error_response(message, status=400):
 
 
 # ============================================================
-# 입력 검증 (문제 기록 D-07: 서버에서도 반드시 검사한다)
+# 입력 검증 (서버에서도 반드시 검사한다)
 # ============================================================
 def validate_deal(form, conn):
     """
@@ -153,7 +153,7 @@ def validate_deal(form, conn):
             if deal[key] is None:
                 return None, f"{label}은 YYYY-MM-DD 형식이어야 합니다."
 
-    # 2-1) 가상 '오늘'보다 미래 날짜는 막습니다. (D-28: 미래 날짜 한 건이 '오늘'을 끌고 가서 예측 차트가 $0 으로 채워짐)
+    # 2-1) 가상 '오늘'보다 미래 날짜는 막습니다. (미래 날짜 한 건이 '오늘'을 끌고 가서 예측 차트가 $0 으로 채워짐)
     today = get_today(conn)
     for key, label in (("engage_date", "영업 시작일"), ("close_date", "계약일")):
         if deal[key] is not None and deal[key] > today:
@@ -321,7 +321,7 @@ def api_summary():
 
 @app.route("/api/monthly")
 def api_monthly():
-    """월별 계약 매출 (Won 이고 계약일, 금액이 있는 건만 / 문제 기록 D-03)"""
+    """월별 계약 매출 (Won 이고 계약일, 금액이 있는 건만)"""
     conn = get_conn()
     rows = conn.execute("""
         SELECT substr(close_date, 1, 7) AS month, SUM(close_value) AS revenue, COUNT(*) AS cnt
@@ -429,7 +429,7 @@ def api_analysis():
 @app.route("/api/forecast")
 def api_forecast():
     """
-    매출 예측 검증 (?period=week 주 단위 / month 월 단위)  - 2017년 실제 데이터만 사용 (문제 기록 D-32)
+    매출 예측 검증 (?period=week 주 단위 / month 월 단위)  - 2017년 실제 데이터만 사용
       timeline : 첫 수주 계약일(2017-03-01) ~ 실제 데이터 마지막 날(2017-12-31)의 기간별 실제 하루 평균 매출
                  + 검증 기간(10~12월)에는 모델 예측, 단순 예측, 예상 범위
       metrics  : 검증 기간의 평균 오차 (모델 vs 단순 예측) 와 예상 범위 적중률

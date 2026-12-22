@@ -1,5 +1,16 @@
+# 실행하면 만들어지는 파일 (처음 실행 때 CSV 로 다시 만들어짐)
+salesflow.db
+salesflow.db-wal
+salesflow.db-shm
+model/
+
+# 파이썬·주피터·IDE 자동 생성 파일
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
 .idea/
 .venv/
 .env
-__pycache__/
-.ipynb_checkpoints/*.jpg
+
+# 개인 보관용 (발표 대본·원본 슬라이드·작업 기록·예전 README)
+_local/

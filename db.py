@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS sales_agents (
     regional_office  TEXT
 );
 
--- 고객사(account)가 비어 있는 건이 있으므로 NULL을 허용합니다. (문제 기록 D-02)
+-- 고객사(account)가 비어 있는 건이 있으므로 NULL을 허용합니다.
 CREATE TABLE IF NOT EXISTS deals (
     opportunity_id  TEXT PRIMARY KEY,
     sales_agent     TEXT,

@@ -90,7 +90,7 @@ def main():
     print("OK" if found else "실패 (보낸 메시지를 못 찾았습니다)")
 
     if found:
-        print("\n모두 정상입니다! 이제 python consumer.py / python app.py / python producer_sim.py 를 실행하세요.")
+        print("\n모두 정상입니다! 이제 python create_topic.py (처음 한 번) -> python app.py --sim 을 실행하세요.")
 
 
 if __name__ == "__main__":
